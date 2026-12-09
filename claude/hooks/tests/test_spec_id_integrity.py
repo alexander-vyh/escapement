@@ -4,7 +4,7 @@ Bead: escapement-ao0.
 
 Business invariant
 ------------------
-work-breakdown bakes ``--spec-id=...specs/{cap}.md#{requirement}`` into beads
+work-breakdown bakes ``--spec-id=...specs/{cap}/spec.md#{requirement}`` into beads
 tasks. ``spec_id_enforcement`` validates that the anchor resolves to a real
 ``### Requirement: ...`` heading AT CREATION TIME. Nothing re-validates after a
 later spec edit renames or deletes that heading. The preflight closes that gap:
