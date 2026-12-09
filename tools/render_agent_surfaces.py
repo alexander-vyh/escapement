@@ -1183,6 +1183,21 @@ def check(root: Path, manifest_path: Path) -> int:
         if actual != expected:
             errors.append(f"generated target drift: {path.relative_to(root)}")
 
+    # render() republishes each managed plugin tree whole, so a file there that
+    # is no longer a target would be deleted. A sidecar that drops out of the
+    # computed targets (its source removed, or hidden behind a directory
+    # symlink rglob does not descend) leaves no missing or drifted target.
+    for unit in _publication_units(root, targets):
+        published = root / unit
+        if not published.is_dir() or published.is_symlink():
+            continue
+        for path in sorted(published.rglob("*")):
+            # Bytecode and Finder files appear when hooks run or a tree is browsed.
+            if "__pycache__" in path.parts or path.name == ".DS_Store":
+                continue
+            if (path.is_file() or path.is_symlink()) and path not in targets:
+                errors.append(f"generated tree has untargeted file (render would delete it): {path.relative_to(root)}")
+
     if errors:
         for error in errors:
             print(error, file=sys.stderr)
