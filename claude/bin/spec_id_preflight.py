@@ -5,7 +5,7 @@ Bead: escapement-ao0.
 
 ## The gap this closes
 
-`work-breakdown` bakes ``--spec-id=...specs/{cap}.md#{requirement}`` into beads
+`work-breakdown` bakes ``--spec-id=...specs/{cap}/spec.md#{requirement}`` into beads
 tasks. The ``spec_id_enforcement`` hook validates that the anchor resolves to a
 real ``### Requirement: ...`` heading — but only AT CREATION TIME. If a later
 discovery/spec edit renames or deletes that requirement heading, every baked-in

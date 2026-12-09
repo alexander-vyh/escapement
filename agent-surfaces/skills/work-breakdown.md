@@ -227,21 +227,23 @@ the checks above.
 ### Spec-ID convention
 
 ```
-openspec/changes/{change-name}/specs/{capability-name}.md#{requirement-name}
+openspec/changes/{change-name}/specs/{capability-name}/spec.md#{requirement-name}
 ```
 
-`{capability-name}` is the kebab-case spec filename and `{requirement-name}` is
+`{capability-name}` is the kebab-case spec directory and `{requirement-name}` is
 the `### Requirement:` heading, kebab-cased. A task that satisfies several
 requirements uses the primary one and lists the rest in its description. Rapid
-changes have no `specs/` directory and use
-`openspec/changes/{change-name}/design.md#walking-skeleton`. In a `mol-feature`
-molecule a hook blocks any child `bd create` without `--spec-id`.
+changes have no `specs/` directory and use `openspec/changes/{change-name}/design.md`
+with no anchor, because an anchor must name a `### Requirement:` heading.
+`--spec-id` is always this path, never a bead ID; link a spec issue with
+`--deps related:{spec-issue-id}`. In a `mol-feature` molecule a hook denies any
+child `bd create` whose `--spec-id` is missing or does not resolve.
 
 ```bash
 bd create "{task title}" \
   --description="{inputs, fits via, fails if, not in scope, handoff}" \
   --acceptance="Done when {…}, not when {…}." \
-  --spec-id="openspec/changes/{name}/specs/{capability}.md#{requirement}" \
+  --spec-id="openspec/changes/{name}/specs/{capability}/spec.md#{requirement}" \
   --labels skeleton \
   --parent {epic} -p P1 --json
 ```
