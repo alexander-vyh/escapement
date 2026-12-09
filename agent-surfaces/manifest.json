@@ -1132,7 +1132,7 @@
     {
       "id": "codex_final_response_gap",
       "description": "Codex SessionStart advisory for the remaining continuation gaps after the in-session Stop gate.",
-      "source": "claude/hooks/codex_final_response_gap.py",
+      "source": "harness/bin/codex_final_response_gap.py",
       "hosts": {
         "codex": {
           "status": "ready",
@@ -1140,13 +1140,13 @@
             {
               "event": "SessionStart",
               "matcher": "",
-              "command": "python3 -B claude/hooks/codex_final_response_gap.py",
+              "command": "python3 -B harness/bin/codex_final_response_gap.py",
               "timeout_seconds": 5
             }
           ],
           "fixtures": [
-            "claude/hooks/tests/test_codex_final_response_gap.py::test_codex_session_start_names_the_remaining_continuation_gaps",
-            "claude/hooks/tests/test_codex_final_response_gap.py::test_codex_gap_hook_silent_for_non_session_start"
+            "harness/tests/test_codex_final_response_gap.py::test_codex_session_start_names_the_remaining_continuation_gaps",
+            "harness/tests/test_codex_final_response_gap.py::test_codex_gap_hook_silent_for_non_session_start"
           ]
         },
         "claude": {

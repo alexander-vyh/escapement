@@ -26,7 +26,7 @@ EXPECTED_CODEX_GATE = {
     # timeout must cover every gate's own budget plus per-gate startup.
     "overhead_seconds_per_gate": 1,
 }
-CODEX_PLUGIN_FINAL_RESPONSE_GAP_FRAGMENT = 'python3 -B "${PLUGIN_ROOT}/claude/hooks/codex_final_response_gap.py"'
+CODEX_PLUGIN_FINAL_RESPONSE_GAP_FRAGMENT = 'python3 -B "${PLUGIN_ROOT}/harness/bin/codex_final_response_gap.py"'
 CODEX_PLUGIN_CONTEXT_FRAGMENT = (
     'python3 -B "${PLUGIN_ROOT}/claude/hooks/escapement_session_context.py"'
 )
@@ -882,7 +882,7 @@ def test_codex_plugin_hooks_ship_the_stop_gate_and_gap_warning():
     ]
     assert matches, "Codex plugin SessionStart must warn about the final-response Stop gap"
 
-    rel = "claude/hooks/codex_final_response_gap.py"
+    rel = "harness/bin/codex_final_response_gap.py"
     assert (CODEX_WRAPPER / rel).is_file(), f"plugin command references missing file: {rel}"
 
 

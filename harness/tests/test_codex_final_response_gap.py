@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HOOK = Path(__file__).resolve().parents[1] / "codex_final_response_gap.py"
+HOOK = Path(__file__).resolve().parents[1] / "bin" / "codex_final_response_gap.py"
 
 
 def _run(payload: dict | None = None) -> tuple[int, dict | None, str]:
