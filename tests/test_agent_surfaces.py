@@ -1141,6 +1141,23 @@ def test_generated_surface_drift_names_target(tmp_path, target):
     assert f"generated target drift: {target}" in result.stderr
 
 
+def test_sidecar_hidden_behind_directory_symlink_fails_check(tmp_path):
+    # rglob does not descend a symlinked directory, so the vendored sidecar
+    # silently stops being a target while its old plugin copy stays on disk.
+    temp_root = copy_repo(tmp_path)
+    references = temp_root / "claude" / "skills" / "brainstorming" / "references"
+    shutil.rmtree(references)
+    references.symlink_to(Path("../../../.agents/skills/brainstorming/references"))
+
+    result = run_renderer("--check", root=temp_root)
+
+    assert result.returncode != 0
+    assert (
+        "untargeted file (render would delete it): "
+        "plugins/escapement-claude/skills/brainstorming/references/methods.md"
+    ) in result.stderr
+
+
 def test_empty_codex_skill_fails(tmp_path):
     temp_root = copy_repo(tmp_path)
     skill = temp_root / ".agents" / "skills" / "openspec-apply-change" / "SKILL.md"
