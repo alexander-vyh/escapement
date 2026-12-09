@@ -86,7 +86,7 @@ contract the Claude Stop hook already emits. Hooks load from a user-level
 - **Config (outside repo):** `~/.codex/hooks.json` gains Stop +
   UserPromptSubmit entries; one-time trust approval via Codex `/hooks`.
 - **Docs/manifest:** `agent-surfaces/manifest.json` reason strings;
-  `claude/hooks/codex_final_response_gap.py` message text.
+  `harness/bin/codex_final_response_gap.py` message text.
 - **Deliberately untouched:** `harness/bin/stop_hook.py`,
   `claude/settings.template.json`, rendered `.codex/hooks.json` (repo-local
   surface), `plugins/escapement-claude/`.

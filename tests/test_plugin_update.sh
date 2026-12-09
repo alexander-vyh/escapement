@@ -88,8 +88,6 @@ chmod +x \
 cp "$REPO/scripts/prune_settings_hooks.py" "$UPDATER_REPO/scripts/prune_settings_hooks.py"
 cp "$REPO/plugins/escapement-claude/harness/bin/stop_hook.py" \
   "$UPDATER_REPO/plugins/escapement-claude/harness/bin/stop_hook.py"
-cp "$REPO/claude/hooks/codex_final_response_gap.py" \
-  "$UPDATER_REPO/claude/hooks/codex_final_response_gap.py"
 printf '#!/usr/bin/env python3\n' > "$UPDATER_REPO/claude/hooks/$REPO_ONLY_NAME"
 printf '#!/usr/bin/env python3\n' > "$UPDATER_REPO/claude/hooks/$REPO_DIRECT_NAME"
 printf '#!/usr/bin/env python3\n' > "$UPDATER_REPO/claude/hooks/$REPO_PERSONAL_NAME"
@@ -117,7 +115,6 @@ printf 'plugin rule\n' > "$CACHE/rules/continuation-harness.md"
 printf '#!/usr/bin/env python3\n' > "$CACHE/hooks/spec_id_enforcement.py"
 printf '#!/usr/bin/env python3\n' > "$CACHE/hooks/validate_no_shirking.py"
 printf '#!/usr/bin/env bash\n' > "$CACHE/hooks/project-bootstrap.sh"
-printf '#!/usr/bin/env python3\n' > "$PIN/claude/hooks/codex_final_response_gap.py"
 printf '#!/usr/bin/env python3\n' > "$PIN/claude/hooks/$REPO_ONLY_NAME"
 printf '#!/usr/bin/env python3\n' > "$PIN/claude/hooks/$PIN_ONLY_NAME"
 mkdir -p \
@@ -153,7 +150,6 @@ ln -s "$PIN/claude/agents/adversarial-reviewer.md" "$CLAUDE_DIR/agents/adversari
 ln -s "$PIN/claude/commands/discovery.md" "$CLAUDE_DIR/commands/discovery.md"
 ln -s "$PIN/claude/rules/continuation-harness.md" "$CLAUDE_DIR/rules/continuation-harness.md"
 ln -s "$PIN/claude/hooks/spec_id_enforcement.py" "$CLAUDE_DIR/hooks/spec_id_enforcement.py"
-ln -s "$PIN/claude/hooks/codex_final_response_gap.py" "$CLAUDE_DIR/hooks/codex_final_response_gap.py"
 ln -s "$PIN/claude/hooks/tests" "$CLAUDE_DIR/hooks/tests"
 ln -s "$PIN/claude/hooks/$REPO_ONLY_NAME" "$CLAUDE_DIR/hooks/$REPO_ONLY_NAME"
 ln -s "$UPDATER_REPO/claude/hooks/$REPO_DIRECT_NAME" "$CLAUDE_DIR/hooks/$REPO_DIRECT_NAME"
@@ -323,7 +319,6 @@ for stale in \
   "$CLAUDE_DIR/commands/discovery.md" \
   "$CLAUDE_DIR/rules/continuation-harness.md" \
   "$CLAUDE_DIR/hooks/spec_id_enforcement.py" \
-  "$CLAUDE_DIR/hooks/codex_final_response_gap.py" \
   "$CLAUDE_DIR/hooks/tests" \
   "$CLAUDE_DIR/hooks/$REPO_ONLY_NAME" \
   "$CLAUDE_DIR/hooks/$REPO_DIRECT_NAME" \

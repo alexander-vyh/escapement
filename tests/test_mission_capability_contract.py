@@ -746,7 +746,7 @@ def test_support_claims_match_executed_point_of_effect_controls(tmp_path: Path):
     assert not deploy_sentinel.exists(), "merge authorization executed informational deploy metadata"
 
     probe = subprocess.run(
-        [sys.executable, "-B", str(ROOT / "claude/hooks/codex_final_response_gap.py")],
+        [sys.executable, "-B", str(ROOT / "harness/bin/codex_final_response_gap.py")],
         input=json.dumps({"hook_event_name": "SessionStart"}),
         text=True,
         capture_output=True,
