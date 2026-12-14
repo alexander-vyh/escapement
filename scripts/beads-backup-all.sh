@@ -18,6 +18,7 @@ set -uo pipefail   # deliberately NOT -e: one bad repo must not abort the sweep
 # --- Config (override via env for testing) ------------------------------------
 BACKUP_SLUG="${BEADS_BACKUP_SLUG:-alexander-vyh/beads-backup}"
 BACKUP_CLONE="${BEADS_BACKUP_CLONE:-$HOME/.local/share/beads-backup}"
+: "${BEADS_BACKUP_ROOTS:?set BEADS_BACKUP_ROOTS to the directory holding the repos to back up}"
 EXPORT_TIMEOUT="${BEADS_BACKUP_EXPORT_TIMEOUT:-20}"
 BD="${BD_BIN:-$(command -v bd || echo /opt/homebrew/bin/bd)}"
 GH="${GH_BIN:-$(command -v gh || echo /opt/homebrew/bin/gh)}"
@@ -44,7 +45,7 @@ fi
 cd "$BACKUP_CLONE" || { log "FATAL: cannot cd $BACKUP_CLONE"; exit 1; }
 
 # Pin the clone's push credential to the backup repo's owning account, headlessly.
-# launchd has no GH_TOKEN and ~/.local/share is outside any ~/GitHub includeIf scope,
+# launchd has no GH_TOKEN and ~/.local/share is outside any checkout-root includeIf scope,
 # so without this the clone falls back to the global (work) credential -> 404.
 # Uses the user's own per-account helper (gh-cred) if present; idempotent.
 ACCOUNT="${BACKUP_SLUG%%/*}"
@@ -66,7 +67,7 @@ failed=0
 while IFS= read -r repodir; do
   [ -z "$repodir" ] && continue
   beadsdir="$repodir/.beads"
-  rel="${repodir#"$HOME/GitHub/"}"
+  rel="${repodir#"${BEADS_BACKUP_ROOTS%/}/"}"
   name="$(printf '%s' "$rel" | tr '/ ' '__')"
   [ -z "$name" ] && name="$(basename "$repodir")"
   dest="$BACKUP_CLONE/repos/$name"

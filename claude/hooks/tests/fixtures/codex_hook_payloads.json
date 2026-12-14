@@ -21,7 +21,7 @@
     "user_prompt_submit": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "UserPromptSubmit",
       "model": "gpt-6-sol",
@@ -31,7 +31,7 @@
     "pre_tool_use_apply_patch_add": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "PreToolUse",
       "model": "gpt-6-sol",
@@ -45,7 +45,7 @@
     "post_tool_use_apply_patch_add": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "PostToolUse",
       "model": "gpt-6-sol",
@@ -60,7 +60,7 @@
     "pre_tool_use_apply_patch_update": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "PreToolUse",
       "model": "gpt-6-sol",
@@ -74,7 +74,7 @@
     "post_tool_use_apply_patch_update": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "PostToolUse",
       "model": "gpt-6-sol",
@@ -89,7 +89,7 @@
     "pre_tool_use_bash_with_workdir": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "PreToolUse",
       "model": "gpt-6-sol",
@@ -103,7 +103,7 @@
     "post_tool_use_bash_with_workdir": {
       "session_id": "01a0d668-e899-7f41-a846-89224b324d06",
       "turn_id": "01a0d668-ec62-7c90-90d4-2ea3d1a92ead",
-      "transcript_path": "/Users/alexandervyhmeister/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
+      "transcript_path": "<home>/.codex/sessions/2026/09/24/rollout-2026-09-24T19-33-14-01a0d668-e899-7f41-a846-89224b324d06.jsonl",
       "cwd": "/private/tmp/scratch/codex-probe-l4fv",
       "hook_event_name": "PostToolUse",
       "model": "gpt-6-sol",

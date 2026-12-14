@@ -116,9 +116,8 @@ Inside Claude Code:
 Then refresh from a checkout:
 
 ```bash
-mkdir -p "$HOME/src"
-git clone https://github.com/alexander-vyh/escapement "$HOME/src/escapement"
-cd "$HOME/src/escapement"
+git clone https://github.com/alexander-vyh/escapement <checkout-dir>
+cd <checkout-dir>
 ./scripts/plugin-update.sh
 ```
 
@@ -215,7 +214,7 @@ A gate earns its place only when a repeated or severe failure has a replayable o
 The bootstrap script runs in any Git repository by default. Constrain machine-wide bootstrap with a colon-separated allowlist when needed:
 
 ```bash
-ESCAPEMENT_BOOTSTRAP_ROOTS="$HOME/src:$HOME/work"
+ESCAPEMENT_BOOTSTRAP_ROOTS="<root-a>:<root-b>"
 ```
 
 ## Credits

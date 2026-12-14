@@ -10,7 +10,7 @@ an unverifiable managed session from claiming completion.
 
 Routine shell commands must not be sent through a hard root-checkout gate that
 cannot observe their real filesystem effects. In particular, copying a session
-scratch artifact to `~/Downloads/file.pdf` must run without a root-checkout hook
+scratch artifact to `<downloads-dir>/file.pdf` must run without a root-checkout hook
 invocation. A repo-shaped string inside an unrelated source path or session
 scratch path is not evidence that the repository is being mutated.
 
@@ -166,7 +166,7 @@ active.
   without `prepared_execution_required`.
 - Remove Bash from root-checkout registration and Serena from every cwd-rooted
   path-classifying registration, prove the reported
-  scratchpad-to-`~/Downloads` copy runs without a root-checkout hook event, and
+  scratchpad-to-`<downloads-dir>` copy runs without a root-checkout hook event, and
   prove built-in explicit edits into the primary checkout remain denied while
   linked-worktree and outside edits remain allowed.
 

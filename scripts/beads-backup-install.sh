@@ -11,6 +11,9 @@
 #   ./beads-backup-install.sh              # install / refresh for $USER
 #   ./beads-backup-install.sh --uninstall  # remove the job + symlinks (keeps data/config)
 #   BEADS_BACKUP_INTERVAL=7200 ./beads-backup-install.sh   # custom cadence (seconds)
+#
+# BEADS_BACKUP_ROOTS (the directory holding the repos to back up) is required at
+# install time and is baked into the launchd job's environment.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"          # .../scripts
@@ -33,6 +36,8 @@ uninstall() {
 }
 
 [ "${1:-}" = "--uninstall" ] && { uninstall; exit 0; }
+
+: "${BEADS_BACKUP_ROOTS:?set BEADS_BACKUP_ROOTS to the directory holding the repos to back up}"
 
 # 1. Symlink tooling into ~/.local/bin
 mkdir -p "$BIN_DIR"
@@ -69,6 +74,8 @@ cat > "$PLIST" <<EOF
         <string>$BREW_BIN:/usr/bin:/bin:/usr/sbin:/sbin</string>
         <key>HOME</key>
         <string>$HOME</string>
+        <key>BEADS_BACKUP_ROOTS</key>
+        <string>$BEADS_BACKUP_ROOTS</string>
     </dict>
     <key>StartInterval</key>
     <integer>$INTERVAL</integer>

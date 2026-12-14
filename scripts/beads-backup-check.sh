@@ -13,6 +13,7 @@
 set -uo pipefail
 
 BACKUP_CLONE="${BEADS_BACKUP_CLONE:-$HOME/.local/share/beads-backup}"
+: "${BEADS_BACKUP_ROOTS:?set BEADS_BACKUP_ROOTS to the directory holding the repos to back up}"
 DISCOVER="${BEADS_DISCOVER:-$(command -v beads-discover.sh || echo "$(dirname "$0")/beads-discover.sh")}"
 
 fail() { echo "FAIL: $*"; exit 1; }

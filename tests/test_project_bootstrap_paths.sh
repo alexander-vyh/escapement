@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test: project-bootstrap.sh must not assume managed repos live under ~/GitHub.
+# Test: project-bootstrap.sh must not assume managed repos live under a fixed checkout root.
 #
 # Business invariant: after INSTALL.sh wires the SessionStart bootstrap, opening
 # Claude Code in any git repo should produce bootstrap context unless the user
@@ -88,12 +88,12 @@ assert_no_output() {
   fi
 }
 
-# Positive control: this repo is deliberately outside $HOME/GitHub. The old
+# Positive control: this repo is deliberately outside any conventional checkout root. The old
 # implementation exits before emitting anything here.
 OUTSIDE_REPO="$T/workspaces/client-app"
 make_git_repo "$OUTSIDE_REPO"
 out="$(bootstrap_output "$OUTSIDE_REPO")"
-assert_session_context "$out" "default bootstrap runs in a git repo outside ~/GitHub"
+assert_session_context "$out" "default bootstrap runs in a git repo outside any conventional checkout root"
 
 # Negative control: the path gate must not be replaced with an unconditional run.
 NOT_GIT="$T/workspaces/not-git"

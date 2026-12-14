@@ -1287,23 +1287,23 @@ and stop.
 Before mutation, choose unique names and prove absence:
 
 ```bash
-if git -C /Users/alexandervyhmeister/GitHub/dashboards \
+if git -C <dashboards-checkout> \
   show-ref --verify --quiet refs/heads/probe/escapement-ra0g-dashboards
 then
   echo "probe branch already exists" >&2
   exit 1
 fi
-test ! -e /Users/alexandervyhmeister/GitHub/dashboards/.worktrees/escapement-ra0g-dashboards
+test ! -e <dashboards-checkout>/.worktrees/escapement-ra0g-dashboards
 ```
 
-From `/Users/alexandervyhmeister/GitHub/cake`, run the feature-branch CLI by
+From `<cake-checkout>`, run the feature-branch CLI by
 absolute path and preserve its JSON:
 
 ```bash
 python3 -B \
-  /Users/alexandervyhmeister/GitHub/escapement/.worktrees/escapement-ra0g-design/bin/escapement-worktree \
+  <escapement-checkout>/.worktrees/escapement-ra0g-design/bin/escapement-worktree \
   create \
-  --repo /Users/alexandervyhmeister/GitHub/dashboards \
+  --repo <dashboards-checkout> \
   --name escapement-ra0g-dashboards \
   --branch probe/escapement-ra0g-dashboards \
   | tee /private/tmp/escapement-ra0g-dashboards-result.json
@@ -1315,12 +1315,12 @@ DASHBOARDS_SOURCE_SHA="$(
 Verify independently:
 
 ```bash
-git -C /Users/alexandervyhmeister/GitHub/dashboards/.worktrees/escapement-ra0g-dashboards \
+git -C <dashboards-checkout>/.worktrees/escapement-ra0g-dashboards \
   rev-parse HEAD
-git -C /Users/alexandervyhmeister/GitHub/dashboards/.worktrees/escapement-ra0g-dashboards \
+git -C <dashboards-checkout>/.worktrees/escapement-ra0g-dashboards \
   rev-parse --path-format=absolute --git-common-dir
-bd -C /Users/alexandervyhmeister/GitHub/dashboards context --json
-bd -C /Users/alexandervyhmeister/GitHub/dashboards/.worktrees/escapement-ra0g-dashboards \
+bd -C <dashboards-checkout> context --json
+bd -C <dashboards-checkout>/.worktrees/escapement-ra0g-dashboards \
   context --json
 ```
 
@@ -1333,13 +1333,13 @@ Resolve a stable explicit commit before invocation:
 
 ```bash
 CAKE_SOURCE_SHA="$(
-  git -C /Users/alexandervyhmeister/GitHub/cake \
+  git -C <cake-checkout> \
     rev-parse 'HEAD^{commit}'
 )"
 python3 -B \
-  /Users/alexandervyhmeister/GitHub/escapement/.worktrees/escapement-ra0g-design/bin/escapement-worktree \
+  <escapement-checkout>/.worktrees/escapement-ra0g-design/bin/escapement-worktree \
   create \
-  --repo /Users/alexandervyhmeister/GitHub/cake \
+  --repo <cake-checkout> \
   --name escapement-ra0g-cake \
   --branch probe/escapement-ra0g-cake \
   --source "$CAKE_SOURCE_SHA"
@@ -1352,17 +1352,17 @@ Verify the created HEAD equals `CAKE_SOURCE_SHA` and the Beads contexts match.
 For each target, first verify its common directory and branch. Then run:
 
 ```bash
-git -C /Users/alexandervyhmeister/GitHub/dashboards \
+git -C <dashboards-checkout> \
   worktree remove --force \
-  /Users/alexandervyhmeister/GitHub/dashboards/.worktrees/escapement-ra0g-dashboards
-git -C /Users/alexandervyhmeister/GitHub/dashboards \
+  <dashboards-checkout>/.worktrees/escapement-ra0g-dashboards
+git -C <dashboards-checkout> \
   update-ref -d \
   refs/heads/probe/escapement-ra0g-dashboards \
   "$DASHBOARDS_SOURCE_SHA"
-git -C /Users/alexandervyhmeister/GitHub/cake \
+git -C <cake-checkout> \
   worktree remove --force \
-  /Users/alexandervyhmeister/GitHub/cake/.worktrees/escapement-ra0g-cake
-git -C /Users/alexandervyhmeister/GitHub/cake \
+  <cake-checkout>/.worktrees/escapement-ra0g-cake
+git -C <cake-checkout> \
   update-ref -d \
   refs/heads/probe/escapement-ra0g-cake \
   "$CAKE_SOURCE_SHA"
@@ -1371,15 +1371,15 @@ git -C /Users/alexandervyhmeister/GitHub/cake \
 Verify:
 
 ```bash
-test ! -e /Users/alexandervyhmeister/GitHub/dashboards/.worktrees/escapement-ra0g-dashboards
-test ! -e /Users/alexandervyhmeister/GitHub/cake/.worktrees/escapement-ra0g-cake
-if git -C /Users/alexandervyhmeister/GitHub/dashboards \
+test ! -e <dashboards-checkout>/.worktrees/escapement-ra0g-dashboards
+test ! -e <cake-checkout>/.worktrees/escapement-ra0g-cake
+if git -C <dashboards-checkout> \
   show-ref --verify --quiet refs/heads/probe/escapement-ra0g-dashboards
 then
   echo "dashboards probe branch remains" >&2
   exit 1
 fi
-if git -C /Users/alexandervyhmeister/GitHub/cake \
+if git -C <cake-checkout> \
   show-ref --verify --quiet refs/heads/probe/escapement-ra0g-cake
 then
   echo "CAKE probe branch remains" >&2
@@ -1489,8 +1489,8 @@ Only after merge and installed-plugin verification:
 ```bash
 bd close escapement-ra0g
 git status --short --branch
-git -C /Users/alexandervyhmeister/GitHub/cake worktree list --porcelain
-git -C /Users/alexandervyhmeister/GitHub/dashboards worktree list --porcelain
+git -C <cake-checkout> worktree list --porcelain
+git -C <dashboards-checkout> worktree list --porcelain
 ```
 
 Confirm no named probe path/branch remains. The design worktree may be removed

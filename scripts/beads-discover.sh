@@ -12,7 +12,8 @@
 # Prints one absolute repo path per line. SHARED by the backup and the verify
 # oracle so the "discovered" set is identical for both (no coverage drift).
 set -uo pipefail
-SEARCH_ROOTS=("${BEADS_BACKUP_ROOTS:-$HOME/GitHub}")
+: "${BEADS_BACKUP_ROOTS:?set BEADS_BACKUP_ROOTS to the directory holding the repos to back up}"
+SEARCH_ROOTS=("$BEADS_BACKUP_ROOTS")
 
 find "${SEARCH_ROOTS[@]}" -type d -path '*/.beads' -prune 2>/dev/null | sort | while IFS= read -r b; do
   repo="$(dirname "$b")"

@@ -6,7 +6,7 @@ An unmanaged Claude Agent or Explore call succeeds on its first attempt without
 Escapement preparation, denial, ledger creation, or bookkeeping-only Beads. In a
 managed task session, Escapement records and verifies the real child lifecycle
 automatically, but bookkeeping failure never removes native Agent capacity.
-An ordinary copy from session scratch space to `~/Downloads` is allowed without
+An ordinary copy from session scratch space to `<downloads-dir>` is allowed without
 a waiver or root-checkout hook invocation. Explicit path-bearing edit tools
 remain denied when they target a managed primary checkout.
 
@@ -157,7 +157,7 @@ explicit-path containment boundary remains real.
 - A passing global canary finalizes the plugin transaction and removes rollback
   residue.
 - From a primary-checkout cwd, the reported scratchpad copy to
-  `~/Downloads/name.pdf` executes successfully with no root-checkout hook event.
+  `<downloads-dir>/name.pdf` executes successfully with no root-checkout hook event.
 
 ## 8. Missing and unresolved handling
 
@@ -171,7 +171,7 @@ valid and silent.
 1. Render and install containment; run a fresh unmanaged Claude Agent smoke and
    a fresh normal Codex session.
 2. Verify the installed root-checkout registration excludes Bash, execute the
-   reported scratchpad-to-`~/Downloads` command successfully, and replay the
+   reported scratchpad-to-`<downloads-dir>` command successfully, and replay the
    managed direct-Edit destination control to verify denial.
 3. Run focused behavioral, fixture, state-machine, reconciliation, completion,
    renderer, package, and rollback tests.

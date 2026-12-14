@@ -58,7 +58,7 @@ not establish the effect's repeatability or its size in the live gate.
 ## Sealed-key provenance
 
 The scoring source was the external sealed key at
-`/Users/alexandervyhmeister/GitHub/.oracle-probe-answer-key.md`, SHA-256
+`<local-answer-key-file>`, SHA-256
 `18ed08412ccdd2cbe7322be069c2bab2bac14a86c372093b8210509ef0d6a818`. Its
 filesystem birth/modified timestamp is `2026-06-12T01:27:01-07:00`, before the
 Condition A and B commits on `2026-08-09`. The key names the same six seams and
