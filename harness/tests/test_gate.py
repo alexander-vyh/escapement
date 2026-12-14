@@ -321,7 +321,7 @@ def run_isolation() -> int:
 def run_portability() -> int:
     """Portability invariant: no harness script may hardcode the author's repo
     path. That hardcoding is exactly what made the harness non-installable —
-    it only worked at ~/GitHub/escapement. Static check over source.
+    it only worked from one specific checkout location. Static check over source.
     """
     results = []
     bindir = HARNESS_ROOT / "bin"

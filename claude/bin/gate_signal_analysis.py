@@ -16,7 +16,7 @@ It is deliberately distinct from its sibling readers:
     one repo / window. It does not cluster recurring reasons or rank
     them by recency.
   - `gate_signal_monitor.py` aggregates raw counts across every repo
-    under ~/GitHub. It does not produce a recurrence ranking or a
+    under a checkout root. It does not produce a recurrence ranking or a
     half-life verdict per reason.
 
 This script answers the two questions Operating Rule 1 actually asks:

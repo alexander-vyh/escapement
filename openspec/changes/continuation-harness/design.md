@@ -31,7 +31,7 @@ None. This is a greenfield addition under `escapement/harness/`. The existing re
 
 ## Impact
 
-- **New directory tree** under `~/GitHub/escapement/harness/` containing the supervisor, adapter, schemas, and per-thread storage.
+- **New directory tree** under `harness/` containing the supervisor, adapter, schemas, and per-thread storage.
 - **New launchd entry** under `~/Library/LaunchAgents/` for the supervisor + scheduled-wakeup waker.
 - **Modified `~/.claude/settings.json`** — adds a Stop-hook entry pointing at the new gate. The existing `validate_no_shirking.py` entry is retained.
 - **No changes to `beads`** — the harness reads `bd` state but does not write to it. (Future increments may write blocker beads on documented failures.)

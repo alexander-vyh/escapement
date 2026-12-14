@@ -3,13 +3,17 @@
   Weekly gate-signal monitor — macOS launchd job.
 
   Runs claude/bin/gate_signal_monitor.py every Monday at 09:17 local.
-  Scans ~/GitHub/* for .beads/.gate-signal.jsonl, aggregates the last
+  Scans <checkout-root>/* for .beads/.gate-signal.jsonl, aggregates the last
   7 days of decisions, writes the report to ~/.claude/logs/.
 
   ## Install
 
-      # launchd does not expand ~ or $HOME, so the install step fills in the HOME placeholder.
-      sed "s|__HOME__|$HOME|g" claude/launchd/com.alexv.gate-signal-monitor.plist \
+      # launchd does not expand ~ or $HOME, so the install step fills in the
+      # placeholders: __HOME__ with $HOME, __ROOT__ with the directory holding
+      # your checkouts, __ESCAPEMENT_REPO__ with your escapement checkout.
+      sed -e "s|__HOME__|$HOME|g" -e "s|__ROOT__|$CHECKOUT_ROOT|g" \
+          -e "s|__ESCAPEMENT_REPO__|$ESCAPEMENT_CHECKOUT|g" \
+          claude/launchd/com.alexv.gate-signal-monitor.plist \
          > ~/Library/LaunchAgents/com.alexv.gate-signal-monitor.plist
       launchctl load ~/Library/LaunchAgents/com.alexv.gate-signal-monitor.plist
 
@@ -65,6 +69,10 @@
         <string>__HOME__/.claude/bin/gate_signal_monitor.py</string>
         <string>--since</string>
         <string>7d</string>
+        <string>--root</string>
+        <string>__ROOT__</string>
+        <string>--beads-repo</string>
+        <string>__ESCAPEMENT_REPO__</string>
         <!--
           --file-beads opens a bd issue in escapement for each
           concerning pattern (mock-bureaucracy risk, FP-heavy shirking

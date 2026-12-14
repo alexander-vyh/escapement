@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate gate-signal logs across all repos under ~/GitHub.
+"""Aggregate gate-signal logs across all repos under a checkout root.
 
 Per claude/rules/gate-design.md Rule 2: every gate produces persistent
 signal. This script reads `.beads/.gate-signal.jsonl` from every repo it
@@ -18,9 +18,13 @@ job. Output is human-readable by default; pass --json for machine output.
 ## Usage
 
     python3 ~/.claude/bin/gate_signal_monitor.py [--since 7d]
-                                                 [--root ~/GitHub]
+                                                 --root <checkout-root>
                                                  [--json]
                                                  [--known-gates <gate>,...]
+
+--root (or $GATE_SIGNAL_ROOT) names the directory scanned for repos and is
+required. With --file-beads, --beads-repo (or $GATE_SIGNAL_BEADS_REPO) names
+the repo that receives the filed issues and is also required.
 
 The --known-gates argument is used to detect "silent" gates — gates
 that exist as hooks but never appear in the signal log. Defaults to
@@ -45,10 +49,15 @@ from typing import Any
 # this prefix + the specific pattern, and skips re-filing.
 _BEAD_TITLE_PREFIX = "[gate-monitor]"
 
-# Repo where monitor-filed beads land. The monitor IS the workflow
+# Repo where monitor-filed beads land is the escapement checkout, supplied
+# via --beads-repo / $GATE_SIGNAL_BEADS_REPO. The monitor IS the workflow
 # tooling; concerning patterns surface in this repo's bd queue rather
 # than wherever the signal happened to be captured.
-_BEAD_TARGET_REPO = Path(os.path.expanduser("~/GitHub/escapement"))
+
+
+def _env_path(name: str) -> Path | None:
+    value = os.environ.get(name)
+    return Path(value) if value else None
 
 
 _DEFAULT_KNOWN_GATES = [
@@ -576,8 +585,8 @@ def main() -> int:
     p.add_argument(
         "--root",
         type=Path,
-        default=Path(os.path.expanduser("~/GitHub")),
-        help="directory to scan for repos (default: ~/GitHub)",
+        default=_env_path("GATE_SIGNAL_ROOT"),
+        help="directory to scan for repos (required; default: $GATE_SIGNAL_ROOT)",
     )
     p.add_argument("--json", action="store_true", help="emit JSON instead of human text")
     p.add_argument(
@@ -597,10 +606,17 @@ def main() -> int:
     p.add_argument(
         "--beads-repo",
         type=Path,
-        default=_BEAD_TARGET_REPO,
-        help=f"Repo to file monitor beads in (default: {_BEAD_TARGET_REPO})",
+        default=_env_path("GATE_SIGNAL_BEADS_REPO"),
+        help=(
+            "Repo to file monitor beads in (required with --file-beads; "
+            "default: $GATE_SIGNAL_BEADS_REPO)"
+        ),
     )
     args = p.parse_args()
+    if args.root is None:
+        p.error("--root or $GATE_SIGNAL_ROOT is required")
+    if args.file_beads and args.beads_repo is None:
+        p.error("--file-beads requires --beads-repo or $GATE_SIGNAL_BEADS_REPO")
 
     try:
         since = _parse_since(args.since)
