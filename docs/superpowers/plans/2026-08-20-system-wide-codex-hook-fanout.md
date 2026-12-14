@@ -232,7 +232,7 @@ From clean merged `main`, run:
 
 ```bash
 ./scripts/codex-plugin-update.sh
-python3 scripts/verify_codex_hook_runtime.py --codex-home /Users/alexandervyhmeister/.codex --require-installed
+python3 scripts/verify_codex_hook_runtime.py --codex-home ~/.codex --require-installed
 codex exec --json --skip-git-repo-check 'Run exactly one shell command: pwd. Then answer with only the output.'
 ```
 

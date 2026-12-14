@@ -96,7 +96,7 @@ disabled, stale, or cross-home plugin reports before running concurrent probes.
    timeout is reported as a system warning while remaining gates continue;
    ambiguous migration provenance fails closed by preserving the hook.
 9. **Final outcome verification:** run
-   `python3 scripts/verify_codex_hook_runtime.py --codex-home /Users/alexandervyhmeister/.codex --require-installed`,
+   `python3 scripts/verify_codex_hook_runtime.py --codex-home ~/.codex --require-installed`,
    then execute a fresh Codex Bash command and inspect fresh runtime telemetry for
    one Escapement PreToolUse start and no hook failure.
 
