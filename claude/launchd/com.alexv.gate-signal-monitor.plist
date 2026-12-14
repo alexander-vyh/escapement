@@ -8,8 +8,9 @@
 
   ## Install
 
-      cp claude/launchd/com.alexv.gate-signal-monitor.plist \
-         ~/Library/LaunchAgents/
+      # launchd does not expand ~ or $HOME, so the install step fills in the HOME placeholder.
+      sed "s|__HOME__|$HOME|g" claude/launchd/com.alexv.gate-signal-monitor.plist \
+         > ~/Library/LaunchAgents/com.alexv.gate-signal-monitor.plist
       launchctl load ~/Library/LaunchAgents/com.alexv.gate-signal-monitor.plist
 
   ## Verify it's loaded
@@ -61,7 +62,7 @@
     <array>
         <string>/usr/bin/env</string>
         <string>python3</string>
-        <string>/Users/alexandervyhmeister/.claude/bin/gate_signal_monitor.py</string>
+        <string>__HOME__/.claude/bin/gate_signal_monitor.py</string>
         <string>--since</string>
         <string>7d</string>
         <!--
@@ -85,10 +86,10 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/alexandervyhmeister/.claude/logs/gate-signal-weekly.log</string>
+    <string>__HOME__/.claude/logs/gate-signal-weekly.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/alexandervyhmeister/.claude/logs/gate-signal-weekly.err</string>
+    <string>__HOME__/.claude/logs/gate-signal-weekly.err</string>
 
     <key>RunAtLoad</key>
     <false/>
