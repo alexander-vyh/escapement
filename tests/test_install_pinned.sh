@@ -236,6 +236,11 @@ HOME="$T1" PATH="$BIN:$PATH" ESCAPEMENT_PIN_REMOTE="$REPO" ESCAPEMENT_PIN_REF="$
 HOME="$T1" PATH="$BIN:$PATH" ESCAPEMENT_PIN_REMOTE="$REPO" ESCAPEMENT_PIN_REF="$BASE_REF" \
   bash "$REPO/INSTALL.sh" --update >"$T1/update.log" 2>&1 \
   || { cat "$T1/update.log"; bad "INSTALL.sh --update exited non-zero"; }
+# escapement-5915: "current" describes the disk, not sessions already running,
+# so the closing line must carry the restart remedy itself.
+tail -n 1 "$T1/update.log" | grep -qi 'restart.*already running' \
+  && ok "installer update ends by saying running sessions need a restart" \
+  || bad "installer update ends without the restart warning: $(tail -n 1 "$T1/update.log")"
 assert_plugin_owned "$T1" "plugin update then legacy update"
 assert_auxiliary_owned "$T1" "$PIN" "plugin update then legacy update"
 

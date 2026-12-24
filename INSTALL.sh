@@ -277,7 +277,8 @@ if [[ "$MODE" == "update" ]]; then
   prepare_auxiliary_dirs
   install_plan
   echo
-  echo "==> native plugin and pinned auxiliary checkout are current."
+  echo "==> native plugin and pinned auxiliary checkout are current on disk."
+  echo "    Restart any Claude session that was already running; it keeps its old plugin code."
 elif [[ "$MODE" == "install" ]]; then
   validate_plan_slots
   converge_plugin
