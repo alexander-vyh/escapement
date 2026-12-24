@@ -288,6 +288,16 @@ printf '%s\n' com.escapement.continuation-supervisor > "$HOME_DIR/launchctl.load
 HOME="$HOME_DIR" PATH="$BIN:$PATH" bash "$UPDATER_REPO/scripts/plugin-update.sh" >"$TD/out.log" 2>&1 \
   || { cat "$TD/out.log"; bad "plugin-update.sh exited non-zero"; }
 
+# escapement-5915: a deploy changes nothing for a session that already loaded
+# the old plugin root. The updater must say so, name the remedy, and identify
+# the root it just installed.
+grep -qi 'already running' "$TD/out.log" && grep -qi 'restart' "$TD/out.log" \
+  && ok "update warns that running sessions need a restart" \
+  || bad "update reported success without saying running sessions are unchanged"
+grep -qF "new sessions load: $CACHE" "$TD/out.log" \
+  && ok "restart warning names the installed plugin root" \
+  || bad "restart warning does not name the installed root $CACHE"
+
 enabled="$(python3 -c "import json;print(json.load(open('$CLAUDE_DIR/settings.json')).get('enabledPlugins',{}).get('escapement@escapement'))")"
 model="$(python3 -c "import json;print(json.load(open('$CLAUDE_DIR/settings.json')).get('model'))")"
 
@@ -634,6 +644,9 @@ cmp -s "$CLAUDE_DIR/plugins/installed_plugins.json" "$TD/disable-registry.before
 grep -q "==> done" "$TD/disable-fail.log" \
   && bad "disabled-state failure reported completion" \
   || ok "disabled-state failure does not report completion"
+grep -qi 'already running' "$TD/disable-fail.log" \
+  && bad "rolled-back update told sessions to restart for code it did not install" \
+  || ok "rolled-back update does not print the restart warning"
 
 # Re-converge before constructing the later pruner failure.
 HOME="$HOME_DIR" PATH="$BIN:$PATH" bash "$UPDATER_REPO/scripts/plugin-update.sh" \

@@ -262,6 +262,19 @@ with open(sys.argv[1]) as fh:
 PY
 )"
 
+# A Claude session resolves its plugin root at startup and keeps it, so an
+# update changes nothing for sessions already running. A gate that is not loaded
+# looks the same from inside a session as one that ran and allowed, so the
+# deploy itself has to say it (escapement-5915).
+report_running_sessions() {
+  echo
+  echo "==> NOTE: Claude sessions already running are NOT affected by this update."
+  echo "    They keep the hooks, gates and harness code they started with, and"
+  echo "    nothing inside them shows it. Restart a session to pick this up; until"
+  echo "    then, do not report this change as live in it."
+  echo "    new sessions load: $(resolve_install_path)"
+}
+
 fail_after_refresh() {
   local message="$1"
   local rollback_status
@@ -279,6 +292,7 @@ fail_after_refresh() {
       ;;
     3)
       echo "    plugin update committed; interrupted cleanup deferred"
+      report_running_sessions
       exit 0
       ;;
     *)
@@ -553,6 +567,7 @@ if [[ "$DRY_RUN" != true ]]; then
       echo "      (expected when this checkout is not deployed main)" >&2
     fi
   fi
+  report_running_sessions
 fi
 
 echo "==> done."
