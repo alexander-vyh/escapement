@@ -82,7 +82,7 @@ def test_generated_docs_include_minimum_verified_delivery_guidance():
 
 
 def test_generated_docs_ban_stop_solicitation():
-    for rel_path in ("AGENTS.md", "CLAUDE.md"):
+    for rel_path in ("AGENTS.md",):
         text = " ".join((ROOT / rel_path).read_text().split())
         assert "Do not ask whether to stop, keep going, wrap, pause" in text
         assert "If there is a next in-scope action, take it." in text
@@ -92,7 +92,6 @@ def test_generated_docs_make_escapement_the_workflow_policy_authority():
     paths = (
         ROOT / "agent-surfaces" / "onboarding" / "beads.md",
         ROOT / "AGENTS.md",
-        ROOT / "CLAUDE.md",
     )
 
     for path in paths:
@@ -123,7 +122,7 @@ def test_active_distributions_do_not_depend_on_beads_policy_injection():
 
 def test_minimum_verified_delivery_guidance_without_oracle_guardrail_fails(tmp_path):
     temp_root = copy_repo(tmp_path)
-    for rel_path in ("agent-surfaces/onboarding/outcome-oracle.md", "AGENTS.md", "CLAUDE.md"):
+    for rel_path in ("agent-surfaces/onboarding/outcome-oracle.md", "AGENTS.md"):
         path = temp_root / rel_path
         path.write_text(
             replace_normalized_phrase(
@@ -1129,7 +1128,7 @@ def test_codex_behavioral_gate_wrong_event_fails_plugin_drift_check(tmp_path):
     assert "generated target drift: plugins/escapement/hooks/hooks.json" in result.stderr
 
 
-@pytest.mark.parametrize("target", ["AGENTS.md", "CLAUDE.md", ".codex/hooks.json"])
+@pytest.mark.parametrize("target", ["AGENTS.md", ".codex/hooks.json"])
 def test_generated_surface_drift_names_target(tmp_path, target):
     temp_root = copy_repo(tmp_path)
     generated = temp_root / target
@@ -1202,7 +1201,7 @@ def test_codex_skill_with_claude_only_token_fails(tmp_path):
 
 
 def assert_minimum_verified_delivery_guidance(root):
-    for rel_path in ("agent-surfaces/onboarding/outcome-oracle.md", "AGENTS.md", "CLAUDE.md"):
+    for rel_path in ("agent-surfaces/onboarding/outcome-oracle.md", "AGENTS.md"):
         text = " ".join((root / rel_path).read_text().split())
         for fragment in MINIMUM_VERIFIED_DELIVERY_FRAGMENTS:
             assert fragment in text, f"{rel_path} missing minimum verified delivery fragment: {fragment}"

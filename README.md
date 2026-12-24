@@ -48,11 +48,11 @@ Escapement is not a task app, autonomous product manager, or guarantee that ever
 
 ## Supported hosts and truthful limits
 
-Host-specific surfaces are rendered from authored sources under `agent-surfaces/` by `tools/render_agent_surfaces.py`. Generated `AGENTS.md`, `CLAUDE.md`, plugin metadata, and compatibility surfaces must not be edited directly.
+Host-specific surfaces are rendered from authored sources under `agent-surfaces/` by `tools/render_agent_surfaces.py`. Generated `AGENTS.md`, plugin metadata, and compatibility surfaces must not be edited directly.
 
 | Surface | Claude Code | Codex |
 |---|---|---|
-| Instructions | `CLAUDE.md` | `AGENTS.md` |
+| Instructions | `AGENTS.md` | `AGENTS.md` |
 | Installed hooks | Escapement Claude plugin | Escapement Codex plugin |
 | Skills | Claude plugin skill tree | `.agents/skills/` and Codex plugin skills |
 | Package metadata | Claude plugin manifest | Codex plugin manifest |

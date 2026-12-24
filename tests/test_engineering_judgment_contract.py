@@ -95,7 +95,7 @@ def assert_minimum_contract(root):
     authority, and centralizing is conditional. Any wording that keeps those
     claims passes; any that drops one fails.
     """
-    for rel_path in (ORACLE_DOC, "AGENTS.md", "CLAUDE.md"):
+    for rel_path in (ORACLE_DOC, "AGENTS.md"):
         section = " ".join(markdown_section(root / rel_path, "Minimum Verified Delivery").split())
         lowered = section.lower()
 

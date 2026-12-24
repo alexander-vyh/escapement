@@ -18,7 +18,6 @@ SURFACES = [
     # delta (include_shared_fragments=false; render_agent_surfaces.py). AGENTS
     # plus the Pi outcome rule are the actual shared onboarding oracle.
     ROOT / "AGENTS.md",
-    ROOT / "CLAUDE.md",
     ROOT / "plugins/escapement-claude/rules/outcome-ownership.md",
     ROOT / "plugins/escapement/claude/rules/outcome-ownership.md",
     ROOT / "plugins/escapement-pi/claude/rules/outcome-ownership.md",

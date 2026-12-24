@@ -2,7 +2,7 @@
 op: brainstorming
 slots:
   project_instructions:
-    claude: "CLAUDE.md"
+    claude: "AGENTS.md (or CLAUDE.md, if present)"
     codex: "AGENTS.md (and CLAUDE.md, if present)"
   vocab_invocation:
     claude: "(`/vocab`)"
