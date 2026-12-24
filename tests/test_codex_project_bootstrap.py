@@ -134,4 +134,13 @@ def test_claude_default_is_unchanged(tmp_path):
     context = _run(["bash", str(SCRIPT)], repo, tmp_path)
 
     assert _openspec_args(tmp_path) == ["init", "--tools", "claude", "."]
-    assert "No CLAUDE.md found" in context and "TeamCreate" in context
+    assert "No AGENTS.md found" in context and "CLAUDE.md" not in context
+    assert "TeamCreate" in context
+
+
+def test_claude_accepts_agents_md_as_the_only_instruction_file(tmp_path):
+    """Claude must not be told to add a CLAUDE.md beside an existing AGENTS.md."""
+    repo = _repo(tmp_path, "AGENTS.md")
+    context = _run(["bash", str(SCRIPT)], repo, tmp_path)
+
+    assert "No AGENTS.md found" not in context and "CLAUDE.md" not in context

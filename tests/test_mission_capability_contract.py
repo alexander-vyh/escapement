@@ -47,14 +47,12 @@ MISSION_SURFACES = (
     Path("docs/NAMING.md"),
     Path("docs/deck.html"),
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
     Path("plugins/escapement/.codex-plugin/plugin.json"),
     Path("plugins/escapement-claude/.claude-plugin/plugin.json"),
     Path(".claude-plugin/marketplace.json"),
 )
 GENERATED_IDENTITY_SURFACES = (
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
     Path("plugins/escapement/.codex-plugin/plugin.json"),
     Path("plugins/escapement-claude/.claude-plugin/plugin.json"),
     Path(".claude-plugin/marketplace.json"),
@@ -77,7 +75,6 @@ CORE_IDENTITY_SURFACES = (
     Path("agent-surfaces/onboarding/shared.md"),
     *PUBLIC_AUTHORED_SURFACES,
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
 )
 FORBIDDEN_CORE_TOKENS = (
     "OpenSpec",
@@ -173,7 +170,6 @@ ADAPTER_MAPPING_SURFACES = (
     Path("agent-surfaces/onboarding/shared.md"),
     Path("README.md"),
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
 )
 SUPPORT_REGION_START = "<!-- escapement:support-claims:start"
 SUPPORT_REGION_END = "<!-- escapement:support-claims:end -->"
@@ -183,7 +179,6 @@ SUPPORT_CLAIM_SURFACES = (
     Path("docs/VOCABULARY.md"),
     Path("docs/deck.html"),
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
     Path("claude/rules/outcome-ownership.md"),
     Path("claude/rules/continuation-harness.md"),
 )
@@ -248,7 +243,6 @@ FALSE_SUPPORT_CLAIM_MUTATIONS = (
             (Path("agent-surfaces/onboarding/authority.md"), Path("agent-surfaces/onboarding/authority.md")),
             (Path("README.md"), Path("README.md")),
             (Path("agent-surfaces/onboarding/authority.md"), Path("AGENTS.md")),
-            (Path("agent-surfaces/onboarding/authority.md"), Path("CLAUDE.md")),
             (Path("claude/rules/outcome-ownership.md"), Path("claude/rules/outcome-ownership.md")),
             (Path("claude/rules/continuation-harness.md"), Path("claude/rules/continuation-harness.md")),
         ),
@@ -260,7 +254,6 @@ FALSE_SUPPORT_CLAIM_MUTATIONS = (
             (Path("agent-surfaces/onboarding/authority.md"), Path("agent-surfaces/onboarding/authority.md")),
             (Path("README.md"), Path("README.md")),
             (Path("agent-surfaces/onboarding/authority.md"), Path("AGENTS.md")),
-            (Path("agent-surfaces/onboarding/authority.md"), Path("CLAUDE.md")),
             (Path("claude/rules/outcome-ownership.md"), Path("claude/rules/outcome-ownership.md")),
             (Path("claude/rules/continuation-harness.md"), Path("claude/rules/continuation-harness.md")),
         ),
@@ -274,7 +267,6 @@ FALSE_SUPPORT_CLAIM_MUTATIONS = (
             (Path("docs/VOCABULARY.md"), Path("docs/VOCABULARY.md")),
             (Path("docs/deck.html"), Path("docs/deck.html")),
             (Path("agent-surfaces/onboarding/authority.md"), Path("AGENTS.md")),
-            (Path("agent-surfaces/onboarding/authority.md"), Path("CLAUDE.md")),
             (Path("claude/rules/continuation-harness.md"), Path("claude/rules/continuation-harness.md")),
         ),
     ),
@@ -456,7 +448,7 @@ def test_renderer_consumes_canonical_capability_source(tmp_path: Path):
     identity_path.write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
 
     targets = _rendered_targets(root)
-    for surface in (Path("AGENTS.md"), Path("CLAUDE.md")):
+    for surface in (Path("AGENTS.md"),):
         assert sentinel in targets[root / surface], f"renderer ignored capabilities for {surface}"
 
 

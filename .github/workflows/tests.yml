@@ -48,7 +48,7 @@ jobs:
           bash tests/test_install_pinned.sh
           bash tests/test_install_pinned_drift.sh
       - name: Agent-surfaces drift gate
-        # Fail closed if the rendered host surfaces (CLAUDE.md / AGENTS.md /
+        # Fail closed if the rendered host surfaces (AGENTS.md /
         # .codex/hooks.json / .agents/**) have drifted from agent-surfaces/manifest.json.
         # Without this, the renderer's --check is fail-open on the highest-traffic
         # files (roundtable 2026-06-13, legalist lens).

@@ -31,7 +31,7 @@ Do not proceed to the core brainstorming flow. The gate exists to prevent over-e
 
 Core flow — explore context, ask clarifying questions, propose approaches:
 
-1. **Explore project context** — Read CLAUDE.md, relevant code, and existing docs to understand the landscape.
+1. **Explore project context** — Read AGENTS.md (or CLAUDE.md, if present), relevant code, and existing docs to understand the landscape.
 2. **Ask clarifying questions** — One at a time, wait for answers before continuing.
 3. **Propose 2-3 approaches** — Each with trade-offs clearly stated.
 
@@ -57,7 +57,7 @@ This probe is injected AFTER the core flow proposes 2-3 approaches, BEFORE the u
 
 Requirements for the probe:
 
-- **Grounded in project context.** Read CLAUDE.md, existing design docs, PRDs, and any relevant project files before writing the probe. Generic risks ("this could be complex") are not acceptable.
+- **Grounded in project context.** Read AGENTS.md (or CLAUDE.md, if present), existing design docs, PRDs, and any relevant project files before writing the probe. Generic risks ("this could be complex") are not acceptable.
 - **Name a specific alternative** that would be cheaper, simpler, or already partially built. Reference actual code, tools, or patterns in the project if they exist.
 - **Challenge the framing**, not just the implementation. Is the user solving the right problem? Is there an upstream fix that eliminates the need entirely?
 - **The probe is designed to be wrong sometimes.** That's fine. Its job is to force the user to articulate why the idea IS worth building. If the user can't counter the probe, that's a signal the idea needs more thought.

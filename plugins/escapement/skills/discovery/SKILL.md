@@ -210,7 +210,7 @@ rapid, the stated observable problem and outcome are confirmed before drafting.
 
 1. **Acknowledge the read phase.** Before doing any file reads, tell the user:
    "Reading project context..." — this prevents a long silence while scanning files.
-2. **Read project context BEFORE responding.** Read CLAUDE.md, existing design docs
+2. **Read project context BEFORE responding.** Read AGENTS.md (or CLAUDE.md), existing design docs
    (especially anything in `docs/plans/` and `openspec/changes/`), and any referenced
    PRD. Read 2-3 existing design docs to match the project's voice and conventions.
 3. **Follow the calibrated path.** For low-risk work, draft sections you can infer:
@@ -651,7 +651,7 @@ and the review gate will activate.
 
 | User sees | What actually happens |
 |-----------|----------------------|
-| "Reading project context..." | CLAUDE.md, design docs, PRDs being read |
+| "Reading project context..." | AGENTS.md, design docs, PRDs being read |
 | "This looks like a feature change..." | Schema auto-detected or explicit, `openspec new change` runs. If user corrects ("no, this is rapid"), switch immediately and re-announce. Schema selection is never final until the user approves the draft. |
 | 2-4 load-bearing choices before a high-risk draft | Co-authoring gate is waiting for every explicit answer |
 | Draft design appearing in conversation | Applicable interaction gate is clear; sections are composed from schema instructions and binding decisions |

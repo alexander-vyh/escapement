@@ -272,9 +272,10 @@ def _render_fragment(root: Path, rel: str, identity: dict[str, Any]) -> str:
     return text
 
 
-# hosts.<id>.include_shared_fragments defaults True (codex/claude): their
-# rendered document is the host's ONLY delivery channel for the shared
-# Escapement workflow text, so it must carry the shared fragments in full.
+# hosts.<id>.include_shared_fragments defaults True (codex, whose AGENTS.md
+# Claude Code also reads): the rendered document is those hosts' ONLY delivery
+# channel for the shared Escapement workflow text, so it must carry the shared
+# fragments in full.
 # Pi sets it False: the Pi host (OMP) auto-loads this repository's AGENTS.md
 # natively as repo-rules context on every session, so PI.md — injected a
 # second time via before_agent_start — only needs the Pi-specific delta.
@@ -656,7 +657,6 @@ def rendered_targets(
     docs = manifest["documents"]["hosts"]
     targets = {
         root / docs["codex"]["target"]: _render_document(root, manifest, identity, "codex"),
-        root / docs["claude"]["target"]: _render_document(root, manifest, identity, "claude"),
         root / docs["pi"]["target"]: _render_document(root, manifest, identity, "pi"),
         root / "package.json": _render_pi_package(identity),
         root / PI_PLUGIN_ROOT / "gates.json": _render_pi_gate_inventory(manifest),
@@ -980,7 +980,8 @@ def _validate_codex_skill(
 
 def validate_manifest(root: Path, manifest: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    for host in ("codex", "claude", "pi"):
+    # Claude Code reads the AGENTS.md rendered for codex; it has no own document.
+    for host in ("codex", "pi"):
         if host not in manifest.get("documents", {}).get("hosts", {}):
             errors.append(f"documents missing host {host}")
 

@@ -244,14 +244,13 @@ JSON
 # --- Phase 5: Check and report ---
 
 check_instructions_file() {
-  # The file each host reads project instructions from. Pi reads either.
+  # AGENTS.md is the single instruction file for every host. Claude and Pi also
+  # read an existing CLAUDE.md, so a repo that still has one gets no note.
   case "$HOST" in
     codex)
       [[ -f "$CWD/AGENTS.md" ]] || REPORT+=("NOTE: No AGENTS.md found -- consider creating project-specific instructions") ;;
-    pi)
-      [[ -f "$CWD/AGENTS.md" || -f "$CWD/CLAUDE.md" ]] || REPORT+=("NOTE: No AGENTS.md found -- consider creating project-specific instructions") ;;
     *)
-      [[ -f "$CWD/CLAUDE.md" ]] || REPORT+=("NOTE: No CLAUDE.md found -- consider creating project-specific instructions") ;;
+      [[ -f "$CWD/AGENTS.md" || -f "$CWD/CLAUDE.md" ]] || REPORT+=("NOTE: No AGENTS.md found -- consider creating project-specific instructions") ;;
   esac
 }
 

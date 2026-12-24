@@ -71,7 +71,6 @@ MISSION_SURFACES = (
     Path("docs/NAMING.md"),
     Path("docs/deck.html"),
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
     Path("plugins/escapement/.codex-plugin/plugin.json"),
     Path("plugins/escapement-claude/.claude-plugin/plugin.json"),
     Path(".claude-plugin/marketplace.json"),
@@ -98,7 +97,6 @@ CORE_IDENTITY_SURFACES = (
     Path("agent-surfaces/onboarding/shared.md"),
     *PUBLIC_IDENTITY_SURFACES,
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
 )
 EXPECTED_SUPPORT_CLAIMS = {
     # "merge-green-status" is deliberately absent. This list enumerates GAPS; an
@@ -159,7 +157,6 @@ SUPPORT_CLAIM_SURFACES = (
     Path("docs/VOCABULARY.md"),
     Path("docs/deck.html"),
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
     Path("claude/rules/outcome-ownership.md"),
     Path("claude/rules/continuation-harness.md"),
 )
@@ -174,7 +171,6 @@ ADAPTER_MAPPING_SURFACES = (
     Path("agent-surfaces/onboarding/shared.md"),
     Path("README.md"),
     Path("AGENTS.md"),
-    Path("CLAUDE.md"),
 )
 MUTABLE_COUNT_RE = re.compile(
     r"\b(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|"

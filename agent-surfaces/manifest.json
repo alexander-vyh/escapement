@@ -16,13 +16,7 @@
         "target": "AGENTS.md",
         "title": "Agent Instructions",
         "fragments": [
-          "agent-surfaces/onboarding/hosts/codex.md"
-        ]
-      },
-      "claude": {
-        "target": "CLAUDE.md",
-        "title": "Project Instructions For AI Agents",
-        "fragments": [
+          "agent-surfaces/onboarding/hosts/codex.md",
           "agent-surfaces/onboarding/hosts/claude.md"
         ]
       },
