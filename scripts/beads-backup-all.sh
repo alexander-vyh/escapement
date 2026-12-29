@@ -11,6 +11,11 @@
 # repo that later gains a .beads dir is picked up automatically on the next run.
 #
 # Canonical copy in escapement/scripts/; symlinked into ~/.local/bin.
+#
+# A list that cannot be read, or that is suddenly empty, never replaces the last
+# good snapshot: the snapshot stays, the repo is marked FAILED, and the log says
+# how old the kept file is.
+#
 # Exit 0 on success (committed+pushed, or nothing changed); non-zero if the
 # clone/commit/push fails — a real, surfaced failure.
 set -uo pipefail   # deliberately NOT -e: one bad repo must not abort the sweep
@@ -35,6 +40,10 @@ _timeout() {
   else perl -e 'my $s=shift; alarm $s; exec @ARGV' "$secs" "$@"; fi
 }
 
+# A task line starts with its id; a note (bd remember) has a key instead.
+TASK_LINE='^\{("_type":"issue",)?"id":'
+has_tasks() { grep -qE "$TASK_LINE" "$1" 2>/dev/null; }
+
 # --- 1. Ensure the backup clone exists ----------------------------------------
 if [ ! -d "$BACKUP_CLONE/.git" ]; then
   mkdir -p "$(dirname "$BACKUP_CLONE")"
@@ -58,6 +67,13 @@ fi
 git pull --quiet --ff-only 2>/dev/null || true
 
 # --- 2. Snapshot each discovered repo -----------------------------------------
+# A new list is judged here before it may replace the saved one. Inside .git: same
+# volume, so mv is a rename, and never part of a commit, even after a killed run.
+staging="$(mktemp -d "$BACKUP_CLONE/.git/beads-new.XXXXXX")" \
+  || { log "FATAL: no staging folder in $BACKUP_CLONE/.git"; exit 1; }
+trap 'rm -rf "$staging"' EXIT
+new="$staging/issues.jsonl"
+
 mkdir -p "$BACKUP_CLONE/repos"
 MANIFEST="$BACKUP_CLONE/MANIFEST.tsv"
 printf 'repo\tsource_path\tissues\tbytes\tjsonl_mtime\tmode\n' > "$MANIFEST"
@@ -75,34 +91,44 @@ while IFS= read -r repodir; do
   discovered=$((discovered + 1))
 
   ondisk="$beadsdir/issues.jsonl"
+  saved="$dest/issues.jsonl"
+  rm -f "$new"
   mode="FAILED"
 
   if [ -s "$ondisk" ]; then
     # Preferred: copy the on-disk export (fast, no Dolt wake — beads keeps it
     # fresh via export.auto after each write).
-    cp "$ondisk" "$dest/issues.jsonl" && mode="ondisk-copy"
+    cp "$ondisk" "$new" && mode="ondisk-copy"
   elif [ -d "$beadsdir/dolt" ]; then
     # Dolt-only repo (no on-disk JSONL): force a fresh export, bounded so a hung
-    # Dolt server can't wall the sweep. Exit 0 with 0 issues = genuinely empty.
-    if ( cd "$repodir" && _timeout "$EXPORT_TIMEOUT" "$BD" export --all -o "$dest/issues.jsonl" ) >/dev/null 2>&1 \
-       && [ -f "$dest/issues.jsonl" ]; then
-      mode="export-fresh"
-    else
-      : > "$dest/issues.jsonl"   # placeholder; explicitly FAILED for the oracle
-    fi
+    # Dolt server can't wall the sweep.
+    ( cd "$repodir" && _timeout "$EXPORT_TIMEOUT" "$BD" export --all -o "$new" ) >/dev/null 2>&1 \
+      && [ -f "$new" ] && mode="export-fresh"
   elif [ -f "$ondisk" ]; then
-    cp "$ondisk" "$dest/issues.jsonl" && mode="EMPTY-OK"   # exists but empty
+    cp "$ondisk" "$new" && mode="EMPTY-OK"   # exists but empty
+  fi
+
+  # Empty is fine for a list that never held anything, a failure for one that did.
+  if [ -s "$saved" ] && [ ! -s "$new" ]; then mode="FAILED"; fi
+  if has_tasks "$saved" && ! has_tasks "$new"; then mode="FAILED"; fi
+  [ "$mode" != "FAILED" ] && ! mv "$new" "$saved" && mode="FAILED"
+  kept=""
+  if [ "$mode" = "FAILED" ] && [ -s "$saved" ]; then
+    age_h=$(( ($(date +%s) - $(date -r "$saved" +%s)) / 3600 ))
+    kept=", kept the last good file, saved $(date -u -r "$saved" +%FT%TZ), $age_h h ago"
+  elif [ "$mode" = "FAILED" ]; then
+    : > "$saved"   # placeholder; explicitly FAILED for the oracle
   fi
 
   # Belt-and-suspenders: copy the append-only interactions audit if present.
   [ -s "$beadsdir/interactions.jsonl" ] && cp "$beadsdir/interactions.jsonl" "$dest/interactions.jsonl"
 
-  bytes=$(wc -c < "$dest/issues.jsonl" 2>/dev/null | tr -d ' ')
-  issues=$(grep -c '"id"' "$dest/issues.jsonl" 2>/dev/null || echo 0)
+  bytes=$(wc -c < "$saved" 2>/dev/null | tr -d ' ')
+  issues=$(grep -cE "$TASK_LINE" "$saved" 2>/dev/null)   # prints 0 itself when there are none
   mtime=$(stat -f '%Sm' -t '%Y-%m-%dT%H:%M' "$ondisk" 2>/dev/null || echo "-")
   [ "$mode" = "FAILED" ] && failed=$((failed + 1))
   printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$repodir" "$issues" "$bytes" "$mtime" "$mode" >> "$MANIFEST"
-  log "snapshot $name: $mode ($issues issues, $bytes bytes)"
+  log "snapshot $name: $mode ($issues issues, $bytes bytes)$kept"
 done < <("$DISCOVER")
 
 log "discovered=$discovered failed=$failed"
