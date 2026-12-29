@@ -125,7 +125,7 @@ while IFS= read -r repodir; do
 
   bytes=$(wc -c < "$saved" 2>/dev/null | tr -d ' ')
   issues=$(grep -cE "$TASK_LINE" "$saved" 2>/dev/null)   # prints 0 itself when there are none
-  mtime=$(stat -f '%Sm' -t '%Y-%m-%dT%H:%M' "$ondisk" 2>/dev/null || echo "-")
+  mtime=$(date -r "$ondisk" +%Y-%m-%dT%H:%M 2>/dev/null || echo "-")
   [ "$mode" = "FAILED" ] && failed=$((failed + 1))
   printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$repodir" "$issues" "$bytes" "$mtime" "$mode" >> "$MANIFEST"
   log "snapshot $name: $mode ($issues issues, $bytes bytes)$kept"
